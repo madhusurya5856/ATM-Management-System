@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="authSelectionSection" class="section">
+            <div class="card">
+                <h1>ATM Management System</h1>
+                <p class="subtitle">Secure Banking Portal</p>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <button class="btn btn-primary" onclick="showLoginForm()" style="margin-bottom: 10px;">Login</button>
+                    <button class="btn btn-secondary" onclick="showSignupForm()">Create Account</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="section hidden">
+            <div class="card">
+                <button class="btn btn-secondary" onclick="backToSelection()" style="margin-bottom: 20px; width: 100%; text-align: left;">← Back</button>
+                <h1>Login</h1>
+                <p class="subtitle">Enter your credentials</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="accountNumber">Account Number:</label>
+                        <input type="text" id="accountNumber" placeholder="Enter your account number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pin">PIN:</label>
+                        <input type="password" id="pin" placeholder="Enter your PIN" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="info-text">Demo: Account: 1001, PIN: 1234</p>
+            </div>
+        </div>
+
+        <!-- Signup Section -->
+        <div id="signupSection" class="section hidden">
+            <div class="card">
+                <button class="btn btn-secondary" onclick="backToSelection()" style="margin-bottom: 20px; width: 100%; text-align: left;">← Back</button>
+                <h1>Create Account</h1>
+                <p class="subtitle">Open your new bank account</p>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPin">Create PIN (4 digits):</label>
+                        <input type="password" id="signupPin" placeholder="Enter a 4-digit PIN" maxlength="4" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPin">Confirm PIN:</label>
+                        <input type="password" id="confirmPin" placeholder="Confirm your PIN" maxlength="4" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="initialDeposit">Initial Deposit ($):</label>
+                        <input type="number" id="initialDeposit" placeholder="Enter initial amount" min="0" value="0">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+                <div id="signupMessage" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="section hidden">
+            <div class="card">
+                <div class="dashboard-header">
+                    <h1>Welcome, <span id="customerName"></span></h1>
+                    <button id="logoutBtn" class="btn btn-danger">Logout</button>
+                </div>
+
+                <div class="account-info">
+                    <div class="info-box">
+                        <p>Account Number: <span id="displayAccount"></span></p>
+                        <p>Balance: <span id="balance" class="balance-amount">$0.00</span></p>
+                    </div>
+                </div>
+
+                <div class="operations">
+                    <button class="btn btn-secondary" onclick="showOperation('withdraw')">Withdraw</button>
+                    <button class="btn btn-secondary" onclick="showOperation('deposit')">Deposit</button>
+                    <button class="btn btn-secondary" onclick="showOperation('transfer')">Transfer</button>
+                    <button class="btn btn-secondary" onclick="showOperation('history')">Transaction History</button>
+                </div>
+
+                <!-- Withdraw -->
+                <div id="withdrawOp" class="operation hidden">
+                    <h2>Withdraw Cash</h2>
+                    <div class="form-group">
+                        <label for="withdrawAmount">Amount:</label>
+                        <input type="number" id="withdrawAmount" placeholder="Enter amount" min="1">
+                    </div>
+                    <button class="btn btn-primary" onclick="withdraw()">Withdraw</button>
+                    <button class="btn btn-secondary" onclick="hideOperation()">Cancel</button>
+                </div>
+
+                <!-- Deposit -->
+                <div id="depositOp" class="operation hidden">
+                    <h2>Deposit Cash</h2>
+                    <div class="form-group">
+                        <label for="depositAmount">Amount:</label>
+                        <input type="number" id="depositAmount" placeholder="Enter amount" min="1">
+                    </div>
+                    <button class="btn btn-primary" onclick="deposit()">Deposit</button>
+                    <button class="btn btn-secondary" onclick="hideOperation()">Cancel</button>
+                </div>
+
+                <!-- Transfer -->
+                <div id="transferOp" class="operation hidden">
+                    <h2>Transfer Money</h2>
+                    <div class="form-group">
+                        <label for="transferAccount">Recipient Account:</label>
+                        <input type="text" id="transferAccount" placeholder="Enter recipient account number">
+                    </div>
+                    <div class="form-group">
+                        <label for="transferAmount">Amount:</label>
+                        <input type="number" id="transferAmount" placeholder="Enter amount" min="1">
+                    </div>
+                    <button class="btn btn-primary" onclick="transfer()">Transfer</button>
+                    <button class="btn btn-secondary" onclick="hideOperation()">Cancel</button>
+                </div>
+
+                <!-- Transaction History -->
+                <div id="historyOp" class="operation hidden">
+                    <h2>Transaction History</h2>
+                    <div id="transactionList" class="transaction-list"></div>
+                    <button class="btn btn-secondary" onclick="hideOperation()">Back</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message: moved outside dashboard so always visible -->
+        <div id="message" class="message hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
